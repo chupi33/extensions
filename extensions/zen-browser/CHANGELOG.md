@@ -2,7 +2,7 @@
 
 ## [Add Open Tab by Number Command] - {PR-MERGE-DATE}
 
-- Added a command to open one of the first 8 tabs, such as an Essential, launching Zen if it is not running (macOS only).
+- Added a command to open one of the first 8 tabs, such as an Essential, launching Zen if it is not running, optionally in a given workspace (macOS only).
 
 ## [Fix Bookmark and History Search When Zen Is Running] - {PR-MERGE-DATE}
 

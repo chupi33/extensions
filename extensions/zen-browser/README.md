@@ -18,4 +18,4 @@ Limitations (due to limited AppleScript support in Firefox-based browsers):
 
 ## Open Tab by Number (macOS)
 
-Opens one of your first 8 tabs, such as an Essential, even when Zen is closed. It sends Zen's default `⌘1`–`⌘8` shortcuts, so it does not work if you have remapped them. To give a tab its own hotkey, create a Raycast Quicklink for this command with the tab number filled in.
+Opens one of your first 8 tabs, such as an Essential, even when Zen is closed. It sends Zen's default `⌘1`–`⌘8` shortcuts, so it does not work if you have remapped them. You can also pick a workspace by its position: the command then switches to it first with `⌃1`–`⌃0`. Without one, it uses the active workspace. To give a tab its own hotkey, create a Raycast Quicklink for this command with the tab and workspace numbers filled in.

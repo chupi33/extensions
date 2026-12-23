@@ -94,6 +94,54 @@
               "value": "8"
             }
           ]
+        },
+        {
+          "name": "workspace",
+          "type": "dropdown",
+          "placeholder": "Workspace",
+          "required": false,
+          "data": [
+            {
+              "title": "Workspace 1",
+              "value": "1"
+            },
+            {
+              "title": "Workspace 2",
+              "value": "2"
+            },
+            {
+              "title": "Workspace 3",
+              "value": "3"
+            },
+            {
+              "title": "Workspace 4",
+              "value": "4"
+            },
+            {
+              "title": "Workspace 5",
+              "value": "5"
+            },
+            {
+              "title": "Workspace 6",
+              "value": "6"
+            },
+            {
+              "title": "Workspace 7",
+              "value": "7"
+            },
+            {
+              "title": "Workspace 8",
+              "value": "8"
+            },
+            {
+              "title": "Workspace 9",
+              "value": "9"
+            },
+            {
+              "title": "Workspace 10",
+              "value": "10"
+            }
+          ]
         }
       ]
     },

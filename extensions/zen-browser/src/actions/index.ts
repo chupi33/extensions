@@ -89,13 +89,24 @@ const DIGIT_KEY_CODES: Record<string, number> = {
   "6": 22,
   "7": 26,
   "8": 28,
+  "9": 25,
+  "0": 29,
 };
 
 /**
  * Selects the Nth visible tab (Essentials come first) with Zen's ⌘1–⌘8, launching Zen if needed.
  * ⌘9 is not offered because it selects the last tab, not the ninth.
+ * When a workspace number is given, first switches to it with Zen's ⌃1–⌃0.
  */
-export async function openTabByNumber(tabNumber: string): Promise<void> {
+export async function openTabByNumber(tabNumber: string, workspaceNumber?: string): Promise<void> {
+  // The tenth workspace is bound to the 0 key
+  const switchWorkspace = workspaceNumber
+    ? [
+        `  key code ${DIGIT_KEY_CODES[workspaceNumber === "10" ? "0" : workspaceNumber]} using {control down}`,
+        // Essentials can differ between workspaces, so wait for the switch to finish
+        "  delay 0.5",
+      ]
+    : [];
   const script = [
     'tell application "System Events" to set wasRunning to exists process "Zen"',
     'tell application "Zen" to activate',
@@ -112,6 +123,7 @@ export async function openTabByNumber(tabNumber: string): Promise<void> {
     "  end repeat",
     // Never send the shortcut to another application
     '  if not (frontmost of process "Zen") then error "Zen did not come to the front"',
+    ...switchWorkspace,
     `  key code ${DIGIT_KEY_CODES[tabNumber]} using {command down}`,
     "end tell",
   ].join("\n");
