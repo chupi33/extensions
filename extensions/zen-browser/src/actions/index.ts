@@ -96,13 +96,17 @@ const DIGIT_KEY_CODES: Record<string, number> = {
 /**
  * Selects the Nth visible tab (Essentials come first) with Zen's ⌘1–⌘8, launching Zen if needed.
  * ⌘9 is not offered because it selects the last tab, not the ninth.
- * When a workspace number is given, first switches to it with Zen's ⌃1–⌃0.
+ * When a workspace number is given, first switches to it with the modifier and 1–0.
  */
-export async function openTabByNumber(tabNumber: string, workspaceNumber?: string): Promise<void> {
+export async function openTabByNumber(
+  tabNumber: string,
+  workspaceNumber?: string,
+  workspaceModifier: "control" | "option" = "control",
+): Promise<void> {
   // The tenth workspace is bound to the 0 key
   const switchWorkspace = workspaceNumber
     ? [
-        `  key code ${DIGIT_KEY_CODES[workspaceNumber === "10" ? "0" : workspaceNumber]} using {control down}`,
+        `  key code ${DIGIT_KEY_CODES[workspaceNumber === "10" ? "0" : workspaceNumber]} using {${workspaceModifier} down}`,
         // Essentials can differ between workspaces, so wait for the switch to finish
         "  delay 0.5",
       ]

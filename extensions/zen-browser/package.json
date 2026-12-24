@@ -143,6 +143,26 @@
             }
           ]
         }
+      ],
+      "preferences": [
+        {
+          "name": "workspaceModifier",
+          "type": "dropdown",
+          "required": false,
+          "title": "Workspace Shortcut",
+          "description": "The keys that switch workspaces in your Zen Browser.",
+          "default": "control",
+          "data": [
+            {
+              "title": "⌃ Control + number",
+              "value": "control"
+            },
+            {
+              "title": "⌥ Option + number",
+              "value": "option"
+            }
+          ]
+        }
       ]
     },
     {
