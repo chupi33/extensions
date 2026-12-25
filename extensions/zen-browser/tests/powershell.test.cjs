@@ -16,7 +16,8 @@ function loadModule() {
   return exports;
 }
 
-const { psLiteral, windowsArg, newTabPowerShellScript, openUrlPowerShellScript } = loadModule();
+const { psLiteral, windowsArg, newTabPowerShellScript, openUrlPowerShellScript, openTabPowerShellScript } =
+  loadModule();
 
 test("psLiteral wraps values in single quotes and doubles embedded single quotes", () => {
   assert.equal(psLiteral("plain"), "'plain'");
@@ -94,4 +95,19 @@ test("open-url script does not evaluate $ expressions or quotes in a URL", () =>
     openUrlPowerShellScript("https://example.com/a\"b'c"),
     'Start-Process "zen" -ArgumentList \'"https://example.com/a\\"b\'\'c"\'',
   );
+});
+
+const pressedKeys = (script) => [...script.matchAll(/keybd_event\((\d+), 0, 0,/g)].map((m) => Number(m[1]));
+
+test("open-tab script presses Ctrl and the digit", () => {
+  assert.deepEqual(pressedKeys(openTabPowerShellScript("2")), [0x11, 0x32]);
+});
+
+test("open-tab script presses the workspace shortcut before the tab shortcut", () => {
+  const script = openTabPowerShellScript("1", { key: "3", modifiers: ["option"] });
+  assert.deepEqual(pressedKeys(script), [0x12, 0x33, 0x11, 0x31]);
+});
+
+test("open-tab script rejects a shortcut key it cannot press", () => {
+  assert.throws(() => openTabPowerShellScript("1", { key: "'", modifiers: [] }), /Unsupported shortcut key/);
 });

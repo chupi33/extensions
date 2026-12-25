@@ -7,23 +7,24 @@ import { UnknownError } from "../components";
 
 type AppleScriptModifier = Shortcut["modifiers"][number];
 
-// Shortcuts are only replayed through AppleScript, so this is macOS only, where Zen treats "accel" as Command.
+// Zen's "accel" is Command on macOS and Control on Windows. On Windows, "option" stands for Alt.
+const isWindows = process.platform === "win32";
 const zenToAppleScriptKeyMod: Record<string, AppleScriptModifier> = {
   control: "control",
   alt: "option",
   shift: "shift",
   meta: "command",
-  accel: "command",
+  accel: isWindows ? "control" : "command",
 };
 
 type CustomKey = { key?: string; keycode?: string; modifiers?: string };
 
 // Zen >= 1.24 no longer writes zen-keyboard-shortcuts.json. Workspace shortcuts default to
-// Ctrl+1..Ctrl+9 and Ctrl+0, and customKeys.json only holds the ones the user changed in about:keyboard.
+// Ctrl+1..Ctrl+9 and Ctrl+0 (Alt on Windows), and customKeys.json only holds the ones the user changed in about:keyboard.
 const ZEN_DEFAULT_WORKSPACE_SHORTCUTS = Array.from({ length: 10 }, (_, i) => ({
   id: `zen-workspace-switch-${i + 1}`,
   key: i === 9 ? "0" : String(i + 1),
-  modifiers: "control",
+  modifiers: isWindows ? "alt" : "control",
 }));
 
 function readCustomKeys(profilePath: string): Record<string, CustomKey> {
@@ -53,22 +54,17 @@ export function shortcutsFromCustomKeys(overrides: Record<string, CustomKey>): S
   });
 }
 
-export function useShortcuts(): { shortcuts: Shortcut[]; errorView: ReactNode } {
+/** Zen's shortcuts, including the user's own changes. Throws if they cannot be read. */
+export function readShortcuts(): Shortcut[] {
   const shortcutsPath = getShorcutsJsonPath();
 
   if (!existsSync(shortcutsPath)) {
-    // A missing Zen install is reported by useListWorkspaces, which looks for the session file.
-    try {
-      return { shortcuts: shortcutsFromCustomKeys(readCustomKeys(path.dirname(shortcutsPath))), errorView: undefined };
-    } catch (error) {
-      const reason = error instanceof Error ? error.message : String(error);
-      return { shortcuts: [], errorView: <UnknownError message={`Could not read customKeys.json: ${reason}`} /> };
-    }
+    return shortcutsFromCustomKeys(readCustomKeys(path.dirname(shortcutsPath)));
   }
   const file = fs.readFileSync(shortcutsPath, "utf8");
   const { shortcuts: shortcutModels } = JSON.parse(file) as { shortcuts: ShortcutModel[] };
 
-  const shortcuts = shortcutModels
+  return shortcutModels
     .map((s) => {
       if (s.key) {
         const modifiers = [];
@@ -86,6 +82,14 @@ export function useShortcuts(): { shortcuts: Shortcut[]; errorView: ReactNode } 
       }
     })
     .filter(Boolean) as Shortcut[];
+}
 
-  return { shortcuts, errorView: undefined };
+export function useShortcuts(): { shortcuts: Shortcut[]; errorView: ReactNode } {
+  // A missing Zen install is reported by useListWorkspaces, which looks for the session file.
+  try {
+    return { shortcuts: readShortcuts(), errorView: undefined };
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    return { shortcuts: [], errorView: <UnknownError message={`Could not read Zen shortcuts: ${reason}`} /> };
+  }
 }

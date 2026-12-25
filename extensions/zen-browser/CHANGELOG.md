@@ -1,5 +1,9 @@
 # Zen Changelog
 
+## [Add Open Tab by Number Command] - {PR-MERGE-DATE}
+
+- Added a command to open one of the first 8 tabs, such as an Essential, launching Zen if it is not running, optionally in a given workspace (macOS and Windows).
+
 ## [Fix Open Workspace on Zen 1.24] - 2026-12-15
 
 - Fixed Open Workspace showing "Zen Browser is not installed" on Zen 1.24 and later, which no longer writes `zen-keyboard-shortcuts.json`. Workspace shortcuts now fall back to Zen's defaults (Ctrl+1 to Ctrl+0) plus any changes made in `about:keyboard`.
