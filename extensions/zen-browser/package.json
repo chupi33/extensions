@@ -2,9 +2,12 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "zen-browser",
   "title": "Zen Browser",
-  "description": "Search and open tabs from bookmarks and history in Zen Browser.",
+  "description": "Search Zen Browser history and bookmarks, open new tabs with your search engine, open workspaces and new or private windows.",
   "icon": "zen-logo.png",
   "author": "Keyruu",
+  "pastContributors": [
+    "Keyruu"
+  ],
   "contributors": [
     "theherk",
     "walker-tx",
@@ -18,7 +21,8 @@
     "Zheckan",
     "Diwanshumidha",
     "vmrjnvc",
-    "gareth_price"
+    "gareth_price",
+    "CaffeineCat"
   ],
   "categories": [
     "Applications",
@@ -44,126 +48,6 @@
       "subtitle": "Zen Browser",
       "description": "Open a new Zen Browser tab.",
       "mode": "view"
-    },
-    {
-      "name": "open-tab",
-      "title": "Open Tab by Number",
-      "subtitle": "Zen Browser",
-      "description": "Open one of your first 8 tabs, such as an Essential, launching Zen if needed.",
-      "mode": "no-view",
-      "platforms": [
-        "macOS"
-      ],
-      "arguments": [
-        {
-          "name": "number",
-          "type": "dropdown",
-          "placeholder": "Tab",
-          "required": true,
-          "data": [
-            {
-              "title": "Tab 1",
-              "value": "1"
-            },
-            {
-              "title": "Tab 2",
-              "value": "2"
-            },
-            {
-              "title": "Tab 3",
-              "value": "3"
-            },
-            {
-              "title": "Tab 4",
-              "value": "4"
-            },
-            {
-              "title": "Tab 5",
-              "value": "5"
-            },
-            {
-              "title": "Tab 6",
-              "value": "6"
-            },
-            {
-              "title": "Tab 7",
-              "value": "7"
-            },
-            {
-              "title": "Tab 8",
-              "value": "8"
-            }
-          ]
-        },
-        {
-          "name": "workspace",
-          "type": "dropdown",
-          "placeholder": "Workspace",
-          "required": false,
-          "data": [
-            {
-              "title": "Workspace 1",
-              "value": "1"
-            },
-            {
-              "title": "Workspace 2",
-              "value": "2"
-            },
-            {
-              "title": "Workspace 3",
-              "value": "3"
-            },
-            {
-              "title": "Workspace 4",
-              "value": "4"
-            },
-            {
-              "title": "Workspace 5",
-              "value": "5"
-            },
-            {
-              "title": "Workspace 6",
-              "value": "6"
-            },
-            {
-              "title": "Workspace 7",
-              "value": "7"
-            },
-            {
-              "title": "Workspace 8",
-              "value": "8"
-            },
-            {
-              "title": "Workspace 9",
-              "value": "9"
-            },
-            {
-              "title": "Workspace 10",
-              "value": "10"
-            }
-          ]
-        }
-      ],
-      "preferences": [
-        {
-          "name": "workspaceModifier",
-          "type": "dropdown",
-          "required": false,
-          "title": "Workspace Shortcut",
-          "description": "The keys that switch workspaces in your Zen Browser.",
-          "default": "control",
-          "data": [
-            {
-              "title": "⌃ Control + number",
-              "value": "control"
-            },
-            {
-              "title": "⌥ Option + number",
-              "value": "option"
-            }
-          ]
-        }
-      ]
     },
     {
       "name": "new-window",
@@ -200,9 +84,13 @@
       "type": "dropdown",
       "required": false,
       "title": "Search Engine",
-      "description": "Search Engine for query (default: Google).",
-      "default": "Google",
+      "description": "Search engine for queries, or Browser Default to use Zen's default search engine.",
+      "default": "Default",
       "data": [
+        {
+          "title": "Browser Default",
+          "value": "Default"
+        },
         {
           "title": "Google",
           "value": "Google"
